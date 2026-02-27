@@ -1,0 +1,64 @@
+@import './constants/variables.scss';
+@import './constants/mixins.scss';
+@import './constants/null.scss';
+@import './constants/technical.scss';
+
+.firstScreen {
+    background: url('../images/hero_bg.webp') center/cover no-repeat;
+    position: relative;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.logo__box {
+    h2 {
+        font-family: var(--font-family);
+font-style: italic;
+font-weight: 500;
+font-size: 16px;
+color: #fff;
+    }
+    a {
+        font-family: var(--font-family);
+font-weight: 400;
+font-size: 16px;
+color: #fff;
+    }
+}
+
+.header {
+  padding: 15px 0;
+  position: relative;
+  z-index: 2;
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__contact {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    ul {
+        display: flex;
+        gap: 15px;
+    }
+  }
+}
+
+.home {
+    &__container {
+        min-height: 556px;
+        padding-top: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+        h1 {
+            max-width: 969px;
+        }
+        padding-bottom: 149px;
+    }
+}
