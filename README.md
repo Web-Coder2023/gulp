@@ -34,37 +34,34 @@
     <h1>Привет, мир!</h1>
     <!--=include footer.html -->
     ```
-*   **Результат:** Gulp создаст готовый файл `app/index.html`.
+*   **Многостраничность:** Просто создайте новый файл, например `about.dev.html` в папке `pages-dev/`. После сохранения Gulp автоматически создаст `app/about.html`.
 
 ### 🎨 2. Как работать со стилями (SCSS)
 Стили пишутся в формате SASS (SCSS), который удобнее обычного CSS.
 
 *   **Где писать:** Основной файл `app/scss/style.scss`.
-*   **Пример подключения других файлов:**
-    В начале `style.scss` можно импортировать другие части:
+*   **Разделение для страниц:** Если для страницы `about` нужны свои уникальные стили:
+    1. Создайте `app/scss/about.scss`.
+    2. Подключите его в `about.dev.html`: `<link rel="stylesheet" href="css/about.min.css">`.
+    3. Сборщик сам увидит новый файл в корне `scss/` и скомпилирует его отдельно.
+*   **Пример импорта:**
     ```scss
-    @import 'constants/variables'; // Подключаем переменные
-    @import 'layouts/header';    // Подключаем стили шапки
-    ```
-*   **Как подключить к HTML:** В файле `index.dev.html` подключайте уже скомпилированный файл:
-    ```html
-    <link rel="stylesheet" href="css/style.min.css">
+    @import 'constants/variables';
+    @import 'layouts/header';
     ```
 
 ### ⚡ 3. Как работать со скриптами (JS)
 Сборка позволяет разбивать JS на мелкие файлы и склеивать их в один.
 
-*   **Шаг 1:** Создайте скрипт компонента, например `app/js/components/alert.js`:
+*   **Шаг 1:** Создайте скрипт компонента, например `app/js/components/slider.js`.
+*   **Шаг 2:** Создайте главный файл для конкретной страницы, например `app/js/accomodate/about.js`:
     ```javascript
-    console.log('Скрипт загружен!');
+    //= ../components/slider.js
+    console.log('Это скрипт только для страницы About');
     ```
-*   **Шаг 2:** В главном файле `app/js/accomodate/main.js` импортируйте его:
-    ```javascript
-    //= ../components/alert.js
-    ```
-*   **Как подключить к HTML:**
+*   **Как подключить:** В файле `about.dev.html` подключите результат:
     ```html
-    <script src="js/main.min.js"></script>
+    <script src="js/about.min.js"></script>
     ```
 
 ### � 4. Как работать со шрифтами
